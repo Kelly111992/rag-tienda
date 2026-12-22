@@ -13,23 +13,34 @@ from rag_tienda.datos import CARPETA
 
 MODELO = "gemini-embedding-2"
 DIMENSIONES = 768
+VERSION = f"{MODELO}-{DIMENSIONES}"
 CACHE = CARPETA / "cache_embeddings.json"
+# Los documentos ya convertidos; este sí se sube a GitHub y va dentro del paquete de Docker.
+GUARDADOS = CARPETA / "embeddings_documentos.json"
 
 Embeber = Callable[[str], list[float]]
 
 
-def con_cache(embeber: Embeber, archivo: Path, version: str) -> Embeber:
+def clave(texto: str, version: str = VERSION) -> str:
+    return hashlib.sha256(f"{version}\n{texto}".encode()).hexdigest()
+
+
+def con_cache(
+    embeber: Embeber, archivo: Path, version: str = VERSION, base: Path | None = None
+) -> Embeber:
     """No vuelve a pedir un texto ya convertido con la misma versión del modelo."""
-    guardados: dict[str, list[float]] = (
-        json.loads(archivo.read_text()) if archivo.exists() else {}
-    )
+
+    def leer(ruta: Path | None) -> dict[str, list[float]]:
+        return json.loads(ruta.read_text()) if ruta and ruta.exists() else {}
+
+    guardados = leer(base) | leer(archivo)
 
     def embeber_con_cache(texto: str) -> list[float]:
-        clave = hashlib.sha256(f"{version}\n{texto}".encode()).hexdigest()
-        if clave not in guardados:
-            guardados[clave] = embeber(texto)
+        k = clave(texto, version)
+        if k not in guardados:
+            guardados[k] = embeber(texto)
             archivo.write_text(json.dumps(guardados))
-        return guardados[clave]
+        return guardados[k]
 
     return embeber_con_cache
 
@@ -62,4 +73,4 @@ def embeber_con_gemini() -> Embeber:
             raise RuntimeError("Gemini no regresó el embedding")
         return respuesta.embeddings[0].values
 
-    return con_cache(embeber, CACHE, f"{MODELO}-{DIMENSIONES}")
+    return con_cache(embeber, CACHE, base=GUARDADOS)
