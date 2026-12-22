@@ -1,7 +1,7 @@
 # Garantía de línea blanca
 
 ## Cobertura
-Aplica a lavadoras, refrigeradores, secadoras y estufas. La cobertura es de 12 meses en todas las piezas y mano de obra.
+Aplica a lavadoras, refrigeradores, secadoras y estufas. La cobertura es de 6 meses en todas las piezas y mano de obra.
 
 ## Motor y compresor
 Estas piezas tienen una cobertura extendida de 10 años. La mano de obra solo está incluida durante el primer año.
