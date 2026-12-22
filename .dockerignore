@@ -1,0 +1,10 @@
+# Nada entra al paquete, salvo lo de esta lista. Así .env nunca se cuela.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+!scripts/api.py
+!datos/documentos
+!datos/embeddings_documentos.json
+**/__pycache__

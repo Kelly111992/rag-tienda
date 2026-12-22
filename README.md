@@ -89,7 +89,9 @@ GitHub corre `mypy` y `pytest` en cada cambio (`.github/workflows/pruebas.yml`).
 - `scripts/comparar_busquedas.py`: compara las cuatro búsquedas del paso 6.
 - `datos/preguntas_nuevas.jsonl`: 24 preguntas aparte del examen (20 con respuesta y 4 trampas).
 - `src/rag_tienda/rerank.py`, `scripts/comparar_rerank.py`: el rerank y su medición.
-- `scripts/chat.py`, `src/rag_tienda/chat.py` y `chat.html`: chat en http://localhost:8010. Se enciende con `uv run --env-file .env python scripts/chat.py`.
+- `src/rag_tienda/api.py`, `scripts/api.py` y `chat.html`: la API y el chat en http://localhost:8010, con documentación en `/docs`. Se enciende con `uv run --env-file .env python scripts/api.py`.
 - `scripts/preguntar.py`: hazle una pregunta.
+- `Dockerfile` y `.dockerignore`: el paquete de la API. Se construye con `docker build -t rag-tienda:local .` y se enciende con `docker run --rm -p 127.0.0.1:8011:8080 --env-file .env rag-tienda:local`.
+- `scripts/guardar_embeddings.py`: córrelo si cambias un documento; actualiza `datos/embeddings_documentos.json`, que va dentro del paquete.
 
 Pruebas: `uv run pytest`
